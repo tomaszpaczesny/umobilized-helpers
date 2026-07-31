@@ -3,4 +3,9 @@
     <declare-styleable name="CircularProgressView">
         <attr name="progressSrc" format="reference" />
     </declare-styleable>
+    <!-- Vendored from com.dinuscxj:ellipsizetextview (jcenter is shut down). -->
+    <declare-styleable name="EllipsizeTextView">
+        <attr name="ellipsize_text" format="string|reference"/>
+        <attr name="ellipsize_index" format="integer|reference"/>
+    </declare-styleable>
 </resources>

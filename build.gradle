@@ -1,7 +1,7 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion TARGET_SDK
+    compileSdkVersion COMPILE_SDK
     defaultConfig {
         minSdkVersion MIN_SDK
         targetSdkVersion TARGET_SDK
@@ -19,8 +19,10 @@ android {
         dataBinding = true
     }
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_11
-        targetCompatibility JavaVersion.VERSION_11
+        // Match the rest of the project (AGP 4.1.1 / Java 8). Java 11 here breaks the
+        // android.jar bootclasspath under this AGP, causing "ViewGroup not found".
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
     productFlavors {
     }
@@ -36,6 +38,7 @@ dependencies {
     api 'com.google.android.material:material:1.2.1'
     api 'androidx.cardview:cardview:1.0.0'
     api 'com.google.code.gson:gson:2.7'
-    api 'com.dinuscxj:ellipsizetextview:1.0.5'
+    // com.dinuscxj:ellipsizetextview was only on jcenter (shut down); its single class is
+    // vendored under src/main/java/com/dinuscxj/ellipsize/EllipsizeTextView.java instead.
     testImplementation 'junit:junit:4.12'
 }
